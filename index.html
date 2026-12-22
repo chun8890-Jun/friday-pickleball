@@ -2,17 +2,17 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14532d"><title>週五歡樂打球團｜線上報名</title>
+<meta name="theme-color" content="#14532d"><title>匹克球歡樂打球團｜線上報名</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero"><div class="hero-inner"><div class="eyebrow">FRIDAY PICKLEBALL CLUB</div><h1>週五歡樂打球團</h1><p>一起揮拍、一起流汗、一起享受打球的快樂！</p><div class="hero-actions"><button id="refreshBtn" class="btn light">↻ 更新場次</button><button id="adminOpen" class="btn outline-light">管理員登入</button></div></div></header>
+<header class="hero"><div class="hero-inner"><div class="eyebrow">FRIDAY PICKLEBALL CLUB</div><h1>匹克球歡樂打球團</h1><p>一起揮拍、一起流汗、一起享受打球的快樂！</p><div class="hero-actions"><button id="refreshBtn" class="btn light">↻ 更新場次</button><button id="adminOpen" class="btn outline-light">管理員登入</button></div></div></header>
 <main class="wrap">
   <section class="intro"><div><h2>近期活動場次</h2><p>選擇想參加的場次，填寫資料即可完成報名。</p></div><span id="updatedAt" class="muted"></span></section>
   <div id="notice" class="notice hidden"></div>
   <section id="events" class="event-grid"><div class="loading">正在載入場次…</div></section>
   <section class="help"><h3>報名小提醒</h3><ul><li>正取額滿後，系統會自動列入候補。</li><li>取消正取報名時，候補第一位會自動遞補。</li><li>報名時請自行設定四位數取消碼，取消時需要使用。</li></ul></section>
-  <footer>週五歡樂打球團 · Have fun & play pickleball</footer>
+  <footer>匹克球歡樂打球團 · Have fun & play pickleball</footer>
 </main>
 <div id="registerModal" class="modal hidden"><div class="dialog"><button class="x" data-close="registerModal">×</button><h2>活動報名</h2><p id="regEventName" class="muted"></p><form id="registerForm"><input type="hidden" id="regEventId"><label>姓名<input id="regName" required maxlength="40" placeholder="請輸入姓名"></label><label>設定四位數取消碼<input id="regCancelCode" required inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" placeholder="請設定4位數字"></label><label>球技程度<select id="regLevel"><option>初學</option><option>初級</option><option>中級</option><option>進階</option><option>不拘</option></select></label><button class="btn primary full" type="submit">送出報名</button></form><div id="regResult" class="result"></div></div></div>
 <div id="cancelModal" class="modal hidden"><div class="dialog"><button class="x" data-close="cancelModal">×</button><h2>取消報名</h2><form id="cancelForm"><input type="hidden" id="cancelEventId"><label>報名姓名<input id="cancelName" required maxlength="40" placeholder="請輸入報名時的姓名"></label><label>四位數取消碼<input id="cancelCode" required inputmode="numeric" pattern="(?:[0-9]{4}|[0-9]{6})" minlength="4" maxlength="6" placeholder="請輸入4位數取消碼"></label><button class="btn danger full" type="submit">確認取消報名</button></form><div id="cancelResult" class="result"></div></div></div>

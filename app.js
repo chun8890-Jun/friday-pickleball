@@ -101,6 +101,7 @@ window.viewParticipants=async id=>{
         <label>球技程度<select id="adminRegLevel"><option>初學</option><option>初級</option><option>中級</option><option>進階</option><option>不拘</option></select></label>
         <button class="btn primary span2" type="submit">幫球友報名</button>
       </form>
+      <button type="button" class="btn danger small" onclick="clearRegistrations()">清空整場報名</button>
       <h4>目前名單</h4>
       ${active.length?`<div class="table-wrap"><table><thead><tr><th>姓名</th><th>程度</th><th>報名狀態</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></div>`:"目前尚無報名資料"}`;
     $("adminRegisterForm").addEventListener("submit",async e=>{
@@ -126,3 +127,23 @@ window.removeRegistration=async id=>{
 window.toggleEvent=async(id,status)=>{const evs=await jsonp({action:"getEvents"});const e=evs.data.find(x=>x.eventId===id);if(!e)return;const r=await post({action:"adminUpdateEvent",token:adminToken,eventId:id,date:e.date,startTime:e.startTime,endTime:e.endTime,venue:e.venue,capacity:e.capacity,fee:e.fee,title:e.title,description:e.description,status});if(!r.ok)alert(r.error);loadAdminEvents();loadEvents();};
 window.deleteEvent=async id=>{if(!confirm("確定隱藏此場次？既有報名紀錄會保留。"))return;const r=await post({action:"adminDeleteEvent",token:adminToken,eventId:id});if(!r.ok)alert(r.error);loadAdminEvents();loadEvents();};
 loadEvents();
+window.clearRegistrations=async()=>{
+  const id=$("adminParticipants").dataset.eventId;
+  if(!id)return alert("請先選擇場次");
+  if(!confirm("確定要清空本場所有正取及候補報名嗎？"))return;
+  if(!confirm("再次確認：本場所有報名將被取消！"))return;
+  try{
+    const r=await post({
+      action:"adminClearRegistrations",
+      token:adminToken,
+      eventId:id
+    });
+    if(!r.ok)throw new Error(r.error);
+    alert(r.message);
+    await viewParticipants(id);
+    loadAdminEvents();
+    loadEvents();
+  }catch(e){
+    alert(e.message);
+  }
+};
